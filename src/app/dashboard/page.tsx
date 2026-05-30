@@ -60,9 +60,17 @@ export default function DashboardPage() {
                 ⚙️ {t.serviceMode}
               </span>
             )}
-            <button onClick={() => setEmergencyPopup(true)}
-              className="px-5 py-2.5 rounded-xl text-xs font-mono font-bold tracking-widest transition-all hover:scale-105 cursor-pointer"
-              style={{ background: "rgba(255,0,85,0.15)", border: "1px solid rgba(255,0,85,0.4)", color: "#ff0055", boxShadow: "0 0 15px rgba(255,0,85,0.2)" }}>
+            <button
+              disabled={serviceModeActive}
+              onClick={() => setEmergencyPopup(true)}
+              className={`px-5 py-2.5 rounded-xl text-xs font-mono font-bold tracking-widest transition-all ${
+                serviceModeActive
+                  ? "opacity-40 cursor-not-allowed border-slate-200 text-slate-400 bg-slate-100/50 shadow-none pointer-events-none"
+                  : "hover:scale-105 cursor-pointer"
+              }`}
+              style={serviceModeActive ? { border: "1px solid rgba(0,0,0,0.1)" } : { background: "rgba(255,0,85,0.15)", border: "1px solid rgba(255,0,85,0.4)", color: "#ff0055", boxShadow: "0 0 15px rgba(255,0,85,0.2)" }}
+              title={serviceModeActive ? "Emergency triggers disabled in Service Mode" : undefined}
+            >
               {t.testEmergency}
             </button>
           </div>
@@ -74,8 +82,8 @@ export default function DashboardPage() {
             const color = typeof card.color === "function" ? card.color(sensorData) : card.color;
             const value = card.getValue(sensorData);
             return (
-              <CyberCard key={card.key} delay={i * 0.05} borderColor={`${color}25`} glowColor={card.glow} hoverY={-1.5} className="p-5"
-                onClick={card.key === "emergency" ? () => setEmergencyPopup(true) : undefined}>
+              <CyberCard key={card.key} delay={i * 0.05} borderColor={`${color}25`} glowColor={card.glow} hoverY={card.key === "emergency" && serviceModeActive ? 0 : -1.5} className="p-5"
+                onClick={card.key === "emergency" && !serviceModeActive ? () => setEmergencyPopup(true) : undefined}>
                 <div className="flex items-start justify-between mb-4">
                   <span className="text-3xl">{card.icon}</span>
                   <span className="text-[9px] font-mono px-2.5 py-0.5 rounded-full" style={{ background: `${color}15`, color, border: `1px solid ${color}30` }}>

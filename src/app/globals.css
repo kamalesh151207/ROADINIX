@@ -9,10 +9,13 @@
   --neon-orange: #f59e0b;    /* Amber Orange */
   --neon-purple: #8b5cf6;    /* Liquid Amethyst Purple */
   --neon-blue: #06b6d4;      /* Cyber Blue */
-  --dark-900: #040209;       /* Deep Obsidian black with purple undertone */
-  --dark-800: #0b0716;       /* Obsidian card backing */
-  --dark-700: #150f26;       /* Border & elevated backings */
-  --dark-600: #21183b;
+  --dark-955: #ffffff;       /* Safeguard */
+  --dark-950: #ffffff;
+  --dark-900: #ffffff;       /* Pure White Background */
+  --dark-800: #f8fafc;       /* Off-White Backing */
+  --dark-700: #f1f5f9;       /* Slate border & elevated backings */
+  --dark-600: #e2e8f0;
+  --dark-500: #cbd5e1;
 }
 
 * {
@@ -27,39 +30,51 @@ html {
 
 body {
   background-color: var(--dark-900);
-  color: #f8fafc;
+  color: #0f172a;            /* Dark slate instead of white text */
   font-family: 'Outfit', 'Inter', system-ui, sans-serif;
   overflow-x: hidden;
   min-height: 100vh;
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(139, 92, 246, 0.05) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(255, 42, 133, 0.05) 0%, transparent 40%),
+    linear-gradient(rgba(15, 23, 42, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.02) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+  background-attachment: fixed;
+}
+
+/* Fallback for components hardcoded with white text in light theme */
+.text-white {
+  color: #1e293b !important;
 }
 
 /* Scrollbar */
 ::-webkit-scrollbar { width: 6px; height: 6px; }
-::-webkit-scrollbar-track { background: #040209; }
+::-webkit-scrollbar-track { background: #ffffff; }
 ::-webkit-scrollbar-thumb { background: rgba(255,42,133,0.15); border-radius: 3px; }
 ::-webkit-scrollbar-thumb:hover { background: rgba(255,42,133,0.4); }
 
 @layer components {
   /* Glassmorphism Card */
   .glass-card, .glass-card-cyan, .glass-card-red, .glass-card-green {
-    @apply relative rounded-2xl border border-white/5 backdrop-blur-2xl transition-all duration-300;
-    background: rgba(11, 7, 22, 0.65);
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    @apply relative rounded-2xl border border-slate-200/80 backdrop-blur-2xl transition-all duration-300;
+    background: rgba(255, 255, 255, 0.75);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.8);
   }
 
   .glass-card-cyan {
-    border-color: rgba(0, 245, 255, 0.25);
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 0 25px rgba(0, 245, 255, 0.08);
+    border-color: rgba(255, 42, 133, 0.25);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 0 25px rgba(255, 42, 133, 0.04);
   }
 
   .glass-card-red {
     border-color: rgba(255, 0, 85, 0.25);
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 0 25px rgba(255, 0, 85, 0.08);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 0 25px rgba(255, 0, 85, 0.04);
   }
 
   .glass-card-green {
-    border-color: rgba(0, 255, 153, 0.25);
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 0 25px rgba(0, 255, 153, 0.08);
+    border-color: rgba(16, 185, 129, 0.25);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 0 25px rgba(16, 185, 129, 0.04);
   }
 
   /* Neon Text */

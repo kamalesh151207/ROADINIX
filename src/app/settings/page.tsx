@@ -94,7 +94,7 @@ export default function SettingsPage() {
                         <div key={key}>
                           <label className="block text-[10px] font-mono text-slate-400 mb-2 uppercase tracking-widest">{key}</label>
                           <input value={val} onChange={(e) => setProfile({ ...profile, [key]: e.target.value })}
-                            className="w-full px-5 py-3 rounded-xl bg-dark-700/60 border border-white/10 text-white text-sm focus:outline-none focus:border-neon-cyan/50 transition-all font-mono" />
+                            className="w-full px-5 py-3 rounded-xl bg-slate-100/50 border border-slate-200 text-slate-800 text-sm focus:outline-none focus:border-neon-cyan/50 transition-all font-mono" />
                         </div>
                       ))}
                     </div>
@@ -118,7 +118,7 @@ export default function SettingsPage() {
                         <div key={key}>
                           <label className="block text-[10px] font-mono text-slate-400 mb-2 uppercase tracking-widest">{key}</label>
                           <input value={val} onChange={(e) => setVehicle({ ...vehicle, [key]: e.target.value })}
-                            className="w-full px-5 py-3 rounded-xl bg-dark-700/60 border border-white/10 text-white text-sm focus:outline-none focus:border-neon-cyan/50 transition-all font-mono" />
+                            className="w-full px-5 py-3 rounded-xl bg-slate-100/50 border border-slate-200 text-slate-800 text-sm focus:outline-none focus:border-neon-cyan/50 transition-all font-mono" />
                         </div>
                       ))}
                     </div>
@@ -134,7 +134,7 @@ export default function SettingsPage() {
                           <div className="w-12 h-12 rounded-xl bg-neon-red/15 border border-neon-red/30 flex items-center justify-center text-xl shrink-0">👤</div>
                           <div className="flex-1 space-y-2">
                             <input value={c.name} onChange={(e) => { const nc = [...contacts]; nc[i] = { ...nc[i], name: e.target.value }; setContacts(nc); }}
-                              className="block w-full bg-transparent text-sm text-white font-bold focus:outline-none border-b border-transparent hover:border-white/10 focus:border-neon-cyan/40 transition-all" />
+                              className="block w-full bg-transparent text-sm text-slate-800 font-bold focus:outline-none border-b border-transparent hover:border-slate-200 focus:border-neon-cyan/40 transition-all" />
                             <div className="flex gap-4">
                               <input value={c.relation} onChange={(e) => { const nc = [...contacts]; nc[i] = { ...nc[i], relation: e.target.value }; setContacts(nc); }}
                                 className="flex-1 bg-transparent text-xs text-slate-400 focus:outline-none" />
@@ -211,7 +211,7 @@ export default function SettingsPage() {
                         <select
                           value={language || "en"}
                           onChange={(e) => setLanguage(e.target.value as "en" | "ta" | "hi")}
-                          className="w-full bg-dark-850 border border-white/10 rounded-lg px-4 py-3 text-xs font-mono text-white focus:outline-none focus:border-neon-cyan/50"
+                          className="w-full bg-slate-100/50 border border-slate-200 rounded-lg px-4 py-3 text-xs font-mono text-slate-800 focus:outline-none focus:border-neon-cyan/50 cursor-pointer"
                         >
                           <option value="en">English (EN)</option>
                           <option value="ta">Tamil (தமிழ்)</option>

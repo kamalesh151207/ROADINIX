@@ -103,7 +103,7 @@ export default function LoginPage() {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full px-4 py-3 rounded-lg bg-dark-800/80 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-neon-cyan/60 focus:shadow-neon-cyan transition-all duration-300 font-mono text-sm"
+                className="w-full px-4 py-3 rounded-lg bg-slate-100/60 border border-slate-200 text-slate-800 placeholder-slate-500 focus:outline-none focus:border-neon-cyan/60 focus:shadow-neon-cyan transition-all duration-300 font-mono text-sm"
                 placeholder="agent@roadsos.ai"
                 required
               />
@@ -114,7 +114,7 @@ export default function LoginPage() {
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full px-4 py-3 rounded-lg bg-dark-800/80 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-neon-cyan/60 focus:shadow-neon-cyan transition-all duration-300 font-mono text-sm"
+                className="w-full px-4 py-3 rounded-lg bg-slate-100/60 border border-slate-200 text-slate-800 placeholder-slate-500 focus:outline-none focus:border-neon-cyan/60 focus:shadow-neon-cyan transition-all duration-300 font-mono text-sm"
                 placeholder="••••••••"
                 required
               />

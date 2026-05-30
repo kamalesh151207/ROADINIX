@@ -80,13 +80,13 @@ export default function RegisterPage() {
               <div>
                 <label className="block text-xs font-mono text-slate-400 mb-1.5 uppercase tracking-wider">Full Name</label>
                 <input required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  className="w-full px-3 py-2.5 rounded-lg bg-dark-800/80 border border-white/10 text-white text-sm focus:outline-none focus:border-neon-green/60 transition-all"
+                  className="w-full px-3 py-2.5 rounded-lg bg-slate-100/60 border border-slate-200 text-slate-800 text-sm focus:outline-none focus:border-neon-green/60 transition-all"
                   placeholder="John Doe" />
               </div>
               <div>
                 <label className="block text-xs font-mono text-slate-400 mb-1.5 uppercase tracking-wider">Email</label>
                 <input required type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  className="w-full px-3 py-2.5 rounded-lg bg-dark-800/80 border border-white/10 text-white text-sm focus:outline-none focus:border-neon-green/60 transition-all"
+                  className="w-full px-3 py-2.5 rounded-lg bg-slate-100/60 border border-slate-200 text-slate-800 text-sm focus:outline-none focus:border-neon-green/60 transition-all"
                   placeholder="you@email.com" />
               </div>
             </div>
@@ -95,7 +95,7 @@ export default function RegisterPage() {
               <label className="block text-xs font-mono text-slate-400 mb-1.5 uppercase tracking-wider">Password</label>
               <input required type="password" value={form.password}
                 onChange={(e) => { setForm({ ...form, password: e.target.value }); calcStrength(e.target.value); }}
-                className="w-full px-3 py-2.5 rounded-lg bg-dark-800/80 border border-white/10 text-white text-sm focus:outline-none focus:border-neon-green/60 transition-all"
+                className="w-full px-3 py-2.5 rounded-lg bg-slate-100/60 border border-slate-200 text-slate-800 text-sm focus:outline-none focus:border-neon-green/60 transition-all"
                 placeholder="Min 8 characters" />
               {form.password && (
                 <div className="mt-2 flex items-center gap-2">
@@ -112,7 +112,7 @@ export default function RegisterPage() {
             <div>
               <label className="block text-xs font-mono text-slate-400 mb-1.5 uppercase tracking-wider">Confirm Password</label>
               <input required type="password" value={form.confirm} onChange={(e) => setForm({ ...form, confirm: e.target.value })}
-                className={`w-full px-3 py-2.5 rounded-lg bg-dark-800/80 border text-white text-sm focus:outline-none transition-all ${form.confirm && form.confirm !== form.password ? "border-neon-red/60" : "border-white/10 focus:border-neon-green/60"}`}
+                className={`w-full px-3 py-2.5 rounded-lg bg-slate-100/60 border text-slate-800 text-sm focus:outline-none transition-all ${form.confirm && form.confirm !== form.password ? "border-neon-red/60" : "border-slate-200 focus:border-neon-green/60"}`}
                 placeholder="Re-enter password" />
             </div>
 
@@ -120,7 +120,7 @@ export default function RegisterPage() {
               <div>
                 <label className="block text-xs font-mono text-slate-400 mb-1.5 uppercase tracking-wider">Vehicle Type</label>
                 <select value={form.vehicleType} onChange={(e) => setForm({ ...form, vehicleType: e.target.value })}
-                  className="w-full px-3 py-2.5 rounded-lg bg-dark-800/80 border border-white/10 text-white text-sm focus:outline-none focus:border-neon-green/60 transition-all">
+                  className="w-full px-3 py-2.5 rounded-lg bg-slate-100/60 border border-slate-200 text-slate-800 text-sm focus:outline-none focus:border-neon-green/60 transition-all cursor-pointer">
                   <option value="Car">🚗 Car</option>
                   <option value="Bike">🏍️ Bike</option>
                 </select>
@@ -128,7 +128,7 @@ export default function RegisterPage() {
               <div>
                 <label className="block text-xs font-mono text-slate-400 mb-1.5 uppercase tracking-wider">Plate Number</label>
                 <input value={form.plate} onChange={(e) => setForm({ ...form, plate: e.target.value })}
-                  className="w-full px-3 py-2.5 rounded-lg bg-dark-800/80 border border-white/10 text-white text-sm focus:outline-none focus:border-neon-green/60 transition-all uppercase"
+                  className="w-full px-3 py-2.5 rounded-lg bg-slate-100/60 border border-slate-200 text-slate-800 text-sm focus:outline-none focus:border-neon-green/60 transition-all uppercase"
                   placeholder="TN 01 AB 1234" />
               </div>
             </div>

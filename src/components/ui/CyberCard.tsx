@@ -32,9 +32,9 @@ export default function CyberCard({
       onClick={onClick}
       className={`relative rounded-2xl border backdrop-blur-2xl transition-all duration-300 group ${onClick ? "cursor-pointer" : ""} ${className}`}
       style={{
-        background: "rgba(11, 7, 22, 0.7)",
+        background: "rgba(255, 255, 255, 0.8)",
         borderColor: borderColor,
-        boxShadow: `0 10px 30px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05)`,
+        boxShadow: `0 10px 30px rgba(0, 0, 0, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.8)`,
       }}
     >
       {/* Interactive Corner Brackets */}

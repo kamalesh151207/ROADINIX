@@ -6,7 +6,7 @@ import DashboardLayout from "@/components/layout/DashboardLayout";
 import CyberCard from "@/components/ui/CyberCard";
 
 export default function EmergencyAlertsPage() {
-  const { emergencyActive, setEmergency, sensorData, addLog, setEmergencyPopup } = useAppStore();
+  const { emergencyActive, setEmergency, sensorData, addLog, setEmergencyPopup, serviceModeActive } = useAppStore();
   const [secondsElapsed, setSecondsElapsed] = useState(0);
 
   useEffect(() => {
@@ -94,9 +94,17 @@ export default function EmergencyAlertsPage() {
             <p className="text-slate-500 text-sm font-mono mt-1">Real-time emergency coordination center</p>
           </div>
           <div className="flex gap-4">
-            <button onClick={() => setEmergencyPopup(true)}
-              className="px-5 py-2.5 rounded-xl text-xs font-mono font-bold tracking-widest transition-all hover:scale-105 cursor-pointer"
-              style={{ background: "rgba(255,0,85,0.15)", border: "1px solid rgba(255,0,85,0.4)", color: "#ff0055", boxShadow: "0 0 15px rgba(255,0,85,0.2)" }}>
+            <button
+              disabled={serviceModeActive}
+              onClick={() => setEmergencyPopup(true)}
+              className={`px-5 py-2.5 rounded-xl text-xs font-mono font-bold tracking-widest transition-all ${
+                serviceModeActive
+                  ? "opacity-40 cursor-not-allowed border-slate-200 text-slate-400 bg-slate-100/50 shadow-none pointer-events-none"
+                  : "hover:scale-105 cursor-pointer"
+              }`}
+              style={serviceModeActive ? { border: "1px solid rgba(0,0,0,0.1)" } : { background: "rgba(255,0,85,0.15)", border: "1px solid rgba(255,0,85,0.4)", color: "#ff0055", boxShadow: "0 0 15px rgba(255,0,85,0.2)" }}
+              title={serviceModeActive ? "Emergency triggers disabled in Service Mode" : undefined}
+            >
               🚨 TRIGGER CRASH
             </button>
             {emergencyActive && (

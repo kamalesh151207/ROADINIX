@@ -74,7 +74,7 @@ export default function VoiceAssistant() {
   const [transcript, setTranscript] = useState("");
   const [feedback, setFeedback] = useState("");
   const recognitionRef = useRef<any>(null);
-  const { sensorData, setEmergency, setEmergencyPopup, toggleServiceMode, addLog } = useAppStore();
+  const { sensorData, setEmergency, setEmergencyPopup, toggleServiceMode, addLog, serviceModeActive } = useAppStore();
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -145,8 +145,13 @@ export default function VoiceAssistant() {
       toggleServiceMode();
       speak("Toggling service mode configuration.");
     } else if (command.includes("help") || command.includes("emergency") || command.includes("sos")) {
-      speak("Emergency triggered. Activating response protocol immediately.");
-      setEmergencyPopup(true);
+      if (serviceModeActive) {
+        speak("Emergency trigger is disabled because the system is in service mode.");
+        addLog({ type: "AI", message: "⚠️ Voice emergency trigger blocked — Service Mode is Active", color: "orange" });
+      } else {
+        speak("Emergency triggered. Activating response protocol immediately.");
+        setEmergencyPopup(true);
+      }
     } else if (command.includes("cancel") || command.includes("clear") || command.includes("safe")) {
       setEmergency(false);
       setEmergencyPopup(false);

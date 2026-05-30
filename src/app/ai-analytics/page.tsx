@@ -153,9 +153,17 @@ export default function AIAnalyticsPage() {
 
         {/* Test button */}
         <div className="flex justify-center">
-          <button onClick={() => setEmergencyPopup(true)}
-            className="px-8 py-3.5 rounded-2xl font-black tracking-widest text-sm transition-all hover:scale-105 cursor-pointer"
-            style={{ background: "rgba(139,92,246,0.15)", border: "1px solid rgba(139,92,246,0.4)", color: "#8b5cf6", boxShadow: "0 0 20px rgba(139,92,246,0.2)" }}>
+          <button
+            disabled={serviceModeActive}
+            onClick={() => setEmergencyPopup(true)}
+            className={`px-8 py-3.5 rounded-2xl font-black tracking-widest text-sm transition-all ${
+              serviceModeActive
+                ? "opacity-40 cursor-not-allowed border-slate-200 text-slate-400 bg-slate-100/50 shadow-none pointer-events-none"
+                : "hover:scale-105 cursor-pointer"
+            }`}
+            style={serviceModeActive ? { border: "1px solid rgba(0,0,0,0.1)" } : { background: "rgba(139,92,246,0.15)", border: "1px solid rgba(139,92,246,0.4)", color: "#8b5cf6", boxShadow: "0 0 20px rgba(139,92,246,0.2)" }}
+            title={serviceModeActive ? "Emergency simulation disabled in Service Mode" : undefined}
+          >
             🧠 SIMULATE CRASH DETECTION
           </button>
         </div>
